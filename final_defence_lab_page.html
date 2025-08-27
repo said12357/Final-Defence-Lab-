@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentAI - Study Better with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animated background shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape1 {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            top: 10%;
+            left: 80%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #45b7d1, #96ceb4);
+            top: 60%;
+            left: 5%;
+            animation-delay: -2s;
+        }
+
+        .shape3 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #feca57, #ff9ff3);
+            top: 30%;
+            right: 10%;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* Hero section */
+        .hero {
+            position: relative;
+            z-index: 2;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Content sections */
+        .content-section {
+            position: relative;
+            z-index: 2;
+            padding: 40px 0;
+        }
+
+        /* Alternating layout sections */
+        .section-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .section-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .section-visual {
+            flex: 1;
+            text-align: center;
+            font-size: 8rem;
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        /* Pricing cards */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            min-width: 350px;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .pricing-card.highlight {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+            transform: translateY(-10px);
+            scale: 1.05;
+        }
+
+        .pricing-card.highlight:hover {
+            box-shadow: 0 30px 60px rgba(255, 107, 107, 0.4);
+        }
+
+        .card-header {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .old-price {
+            font-size: 1.1rem;
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .current-price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .savings {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .price-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Features section */
+        .features-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .features-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #96ceb4 0%, #ffecd2 100%);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-text {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Payment section */
+        .payment-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 50px;
+            color: white;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .payment-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .payment-info {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .orange-money {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .payment-instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .instructions-list {
+            margin: 20px 0;
+        }
+
+        .instructions-list ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .example-box {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        /* Contact section */
+        .contact-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 25px;
+            padding: 50px;
+            text-align: center;
+            margin: 60px 0;
+            color: white;
+        }
+
+        .discord-invite {
+            background: #7289da;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            display: inline-block;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .section-row,
+            .section-row.reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-visual {
+                font-size: 5rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.4rem;
+            }
+            
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-card {
+                min-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="logo">StudentAI</h1>
+                <p class="tagline">Study Better with AI</p>
+                <p class="description">
+                    Welcome to StudentAI - Your ultimate Discord community for mastering academic success with AI! Join our server where students connect, share knowledge, and excel together. Upgrade to our VIP categories for specialized support in research projects and presentation skills.
+                </p>
+            </div>
+        </section>
+
+        <!-- Content Sections -->
+        <div class="content-section">
+            <!-- Research Project Section -->
+            <div class="section-row">
+                <div class="section-content">
+                    <h2 class="section-title">🔬 Research Excellence</h2>
+                    <p class="section-text">
+                        Transform your research projects with AI-powered tools and expert guidance. From topic selection to final defense, get comprehensive support that ensures academic success. Our VIP Research Project category provides personalized assistance for every step of your research journey.
+                    </p>
+                </div>
+                <div class="section-visual">🎓📚</div>
+            </div>
+
+            <!-- Presentation Skills Section -->
+            <div class="section-row reverse">
+                <div class="section-content">
+                    <h2 class="section-title">🎤 Master Presentations</h2>
+                    <p class="section-text">
+                        Conquer your fear of public speaking and create stunning PowerPoint presentations that captivate your audience. Learn proven techniques, get personalized feedback, and build the confidence you need to deliver memorable presentations that impress professors and peers alike.
+                    </p>
+                </div>
+                <div class="section-visual">💼✨</div>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="pricing-container">
+            <div class="pricing-card">
+                <div class="card-header">🔬 VIP — Research Project</div>
+                <div class="old-price">10,000 FCFA</div>
+                <div class="current-price">5,000 FCFA</div>
+                <div class="savings">💰 Save 5,000 FCFA</div>
+                <div class="price-label">Monthly Access</div>
+                <p class="card-description">Complete support for all your research work, from topic selection to final defense preparation with AI-powered tools and expert guidance.</p>
+            </div>
+
+            <div class="pricing-card highlight">
+                <div class="card-header">🎤 VIP — Presentation Skills</div>
+                <div class="old-price">5,000 FCFA</div>
+                <div class="current-price">3,500 FCFA</div>
+                <div class="savings">💰 Save 1,500 FCFA</div>
+                <div class="price-label">Monthly Access</div>
+                <p class="card-description">Master PowerPoint presentations and public speaking with expert guidance, proven techniques, and personalized feedback.</p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="features-title">🎯 What You'll Get in Our Discord Server</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">General Chat</h3>
+                    <p class="feature-text">Free access to connect with fellow students, share knowledge, and get community support.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI-Powered Tools</h3>
+                    <p class="feature-text">Access cutting-edge AI tools for research, writing, and study optimization.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">Daily Tips & Tutorials</h3>
+                    <p class="feature-text">Exclusive daily tips, templates, and mini-tutorials to boost your academic performance.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Academic Community</h3>
+                    <p class="feature-text">Join a community of serious students focused on academic excellence and mutual support.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Section -->
+        <section class="payment-section">
+            <h2 class="payment-title">💳 Payment Method</h2>
+            <div class="payment-info">
+                <div class="orange-money">🍊 Orange Money: 688-21-87-82</div>
+                <p style="font-weight: bold; font-size: 1.1rem;">Name: Fotso Touokam Christian</p>
+            </div>
+
+            <div class="payment-instructions">
+                <h3 style="color: #fff; margin-bottom: 1rem; text-align: center;">📢 Important – Payment Instructions</h3>
+                <p style="margin-bottom: 1rem;">
+                    Dear clients, before making any payment through Orange Money, kindly contact me first so I can give you your unique payment code.
+                </p>
+                <div style="text-align: center; background: rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 15px; margin: 15px 0;">
+                    <p style="font-weight: bold;">📱 Contact WhatsApp: 688-21-87-82</p>
+                </div>
+                
+                <div class="instructions-list">
+                    <p style="font-weight: bold; margin-bottom: 10px;">👉 When you go to the Orange kiosk / call-box:</p>
+                    <ol>
+                        <li>Give them my Orange Money number.</li>
+                        <li>Give them the amount to send.</li>
+                        <li>Tell them to enter your unique code in the "Motif / Reference" field before sending.</li>
+                    </ol>
+                </div>
+                
+                <div class="example-box">
+                    <p>✅ Example: If I give you the code TIMA-07, the kiosk must write TIMA-07 in the reference box.</p>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.2); border-radius: 10px; padding: 20px; margin: 20px 0;">
+                    <p style="font-weight: bold; color: #fff; text-align: center;">📸 After Payment:</p>
+                    <p style="margin-top: 10px;">
+                        After having the transaction done, take a photo of the payment slip or confirmation SMS and send it to me through my WhatsApp.
+                    </p>
+                </div>
+                
+                <p style="text-align: center; font-style: italic; margin-top: 20px;">
+                    This will help me identify your payment quickly and confirm your order without confusion.
+                </p>
+                <p style="text-align: center; font-size: 1.2rem; margin-top: 15px;">
+                    Thank you 🙏
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">🎮 Join Our Discord Server</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                Start with our free General Chat, then upgrade to VIP for specialized support!
+            </p>
+            <div class="discord-invite">
+                📱 Contact for Discord Invite & VIP Access:<br>
+                WhatsApp: 688-21-87-82
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 40px 0; color: #666;">
+            <p style="font-size: 1.1rem;">Ready to excel academically with AI? Join StudentAI Discord server today and upgrade to VIP for specialized support in your academic journey.</p>
+        </footer>
+    </div>
+</body>
+</html>
